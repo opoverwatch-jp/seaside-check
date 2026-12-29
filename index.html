@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海辺おでかけチェック｜OP. OVERWATCH</title>
+<meta name="description" content="海辺へ出かける前に、その場所の地震・津波・天気・波・潮汐と避難先マップを一次情報で確認する道具です。">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">OP. OVERWATCH</div>
+  <h1>海辺おでかけチェック</h1>
+  <p class="tagline">出かける前に、その場所の一次情報を確認する</p>
+  <p class="micro">PRIMARY SOURCES — JMA / OPEN-METEO / TIDE736 / GSI</p>
+</header>
+
+<main>
+  <section class="panel" id="picker">
+    <label class="field-label" for="search">場所を選ぶ（ビーチ名・沿岸名・都道府県で検索）</label>
+    <input type="search" id="search" placeholder="例：白浜、鎌倉、沖縄" autocomplete="off">
+    <div id="place-list" class="place-list" role="listbox" aria-label="場所の候補"></div>
+    <label class="field-label" for="date">日付</label>
+    <input type="date" id="date">
+    <div class="selected" id="selected-info">場所を選んでください。</div>
+  </section>
+
+  <section class="panel" id="block-tsunami">
+    <h2>津波の発表状況</h2>
+    <div class="block-body" id="tsunami-body"><p class="loading">取得中…</p></div>
+    <p class="fetched" id="tsunami-fetched"></p>
+  </section>
+
+  <section class="panel" id="block-quake">
+    <h2>最近の地震（その都道府県で観測されたもの）</h2>
+    <div class="block-body" id="quake-body"><p class="loading">取得中…</p></div>
+    <p class="fetched" id="quake-fetched"></p>
+  </section>
+
+  <section class="panel" id="block-weather">
+    <h2>天気・風</h2>
+    <div class="block-body" id="weather-body"><p class="loading">取得中…</p></div>
+    <p class="fetched" id="weather-fetched"></p>
+  </section>
+
+  <section class="panel" id="block-wave">
+    <h2>波</h2>
+    <div class="block-body" id="wave-body"><p class="loading">取得中…</p></div>
+    <p class="fetched" id="wave-fetched"></p>
+  </section>
+
+  <section class="panel" id="block-tide">
+    <h2>潮汐（最寄りの港）</h2>
+    <div class="block-body" id="tide-body"><p class="loading">取得中…</p></div>
+    <p class="fetched" id="tide-fetched"></p>
+  </section>
+
+  <section class="panel" id="block-map">
+    <h2>避難先マップ</h2>
+    <div id="map"></div>
+    <div class="block-body" id="map-body">
+      <p>地図は選んだ地点の周辺を表示しています。津波からの避難先（指定緊急避難場所・避難ビル等）は、下の公式リンクでこの地点を開いて確認してください。避難先の情報は公式のハザードマップに委ねています。</p>
+      <p class="map-links">
+        <a id="link-gsi" href="#" target="_blank" rel="noopener">地理院地図でこの地点を開く</a><br>
+        <a href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener">重ねるハザードマップ（国土交通省）で津波の想定と避難場所を確認する</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="panel disclaimer">
+    <h2>ご利用にあたって</h2>
+    <p>自然災害は予測できません。本ページの情報は目安であり、安全を保証するものではありません。最終的な判断はご自身で行ってください。</p>
+    <p>本ページは各地の一次情報を集めて表示するもので、行楽の可否を判定するものではありません。現地の案内・自治体の情報もあわせて確認してください。</p>
+  </section>
+
+  <section class="panel sources">
+    <h2>出典</h2>
+    <ul>
+      <li>地震・津波：<a href="https://www.jma.go.jp/bosai/quake/" target="_blank" rel="noopener">気象庁 防災情報（地震情報）</a>／<a href="https://www.jma.go.jp/bosai/tsunami/" target="_blank" rel="noopener">津波情報</a></li>
+      <li>天気・風・波：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（天気予報・海洋予報）</li>
+      <li>潮汐：<a href="https://tide736.net/" target="_blank" rel="noopener">tide736.net 潮汐API</a>（海上保安庁「日本沿岸潮汐調和定数表」に基づく計算値。公式の潮汐表の代替にはなりません）</li>
+      <li>地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（国土地理院）</a></li>
+    </ul>
+    <p class="fetched" id="page-fetched"></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>OP. OVERWATCH 関連ツール</p>
+</footer>
+
+<script src="leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
